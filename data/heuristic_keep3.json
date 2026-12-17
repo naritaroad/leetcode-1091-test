@@ -1,0 +1,808 @@
+{
+  "cap": 2000000,
+  "methods": {
+    "bfs_full": "BFS 完整標記",
+    "bfs_keep3": "BFS 只留 3 層",
+    "astar": "A* 完整標記（Chebyshev）",
+    "prune_full_Ustar": "BFS＋剪枝＋完整標記（U = 答案）",
+    "prune_keep3_Ustar": "BFS＋剪枝＋留 3 層（U = 答案，理想）",
+    "prune_keep3_Uopen": "BFS＋剪枝＋留 3 層（U = 可走格數，一定夠大）",
+    "iter_inc1": "BFS＋剪枝＋留 3 層，U 每次 +1",
+    "iter_dbl": "BFS＋剪枝＋留 3 層，U 每次加倍",
+    "iter_slack": "BFS＋剪枝＋留 3 層，U = n + 1, 2, 4, 8…",
+    "iter_minf": "BFS＋剪枝＋留 3 層，U ← 最小被剪 f（BFIDA*）",
+    "astar_no_done": "A* 丟掉 done 集合"
+  },
+  "main_n100": {
+    "空方格": {
+      "answer": 100,
+      "rows": {
+        "bfs_full": {
+          "answer": 100,
+          "pops": 9802,
+          "peak": 10201,
+          "sec": 0.0213
+        },
+        "bfs_keep3": {
+          "answer": 100,
+          "pops": 9802,
+          "peak": 788,
+          "sec": 0.0398
+        },
+        "astar": {
+          "answer": 100,
+          "pops": 100,
+          "peak": 988,
+          "peak_no_double": 889,
+          "heap_pops": 100,
+          "sec": 0.0006
+        },
+        "prune_full_Ustar": {
+          "answer": 100,
+          "pops": 100,
+          "peak": 101,
+          "sec": 0.0003
+        },
+        "prune_keep3_Ustar": {
+          "answer": 100,
+          "pops": 100,
+          "peak": 4,
+          "min_pruned_f": 101,
+          "pruned": 590,
+          "sec": 0.0007
+        },
+        "prune_keep3_Uopen": {
+          "answer": 100,
+          "pops": 9802,
+          "peak": 788,
+          "min_pruned_f": null,
+          "pruned": 0,
+          "sec": 0.0434
+        },
+        "iter_inc1": {
+          "answer": 100,
+          "pops": 100,
+          "peak": 4,
+          "rounds": 1,
+          "final_U": 100,
+          "sec": 0.0007
+        },
+        "iter_dbl": {
+          "answer": 100,
+          "pops": 100,
+          "peak": 4,
+          "rounds": 1,
+          "final_U": 100,
+          "sec": 0.0007
+        },
+        "iter_slack": {
+          "answer": 100,
+          "pops": 100,
+          "peak": 4,
+          "rounds": 1,
+          "final_U": 100,
+          "sec": 0.0007
+        },
+        "iter_minf": {
+          "answer": 100,
+          "pops": 100,
+          "peak": 4,
+          "rounds": 1,
+          "final_U": 100,
+          "sec": 0.0007
+        },
+        "astar_no_done": {
+          "answer": 100,
+          "pops": 100,
+          "peak": 986,
+          "heap_pops": 100,
+          "sec": 0.0006
+        }
+      }
+    },
+    "隨機 30% 是牆": {
+      "answer": 115,
+      "rows": {
+        "bfs_full": {
+          "answer": 115,
+          "pops": 6983,
+          "peak": 6989,
+          "sec": 0.0116
+        },
+        "bfs_keep3": {
+          "answer": 115,
+          "pops": 6983,
+          "peak": 553,
+          "sec": 0.0257
+        },
+        "astar": {
+          "answer": 115,
+          "pops": 1379,
+          "peak": 3277,
+          "peak_no_double": 1899,
+          "heap_pops": 1724,
+          "sec": 0.0053
+        },
+        "prune_full_Ustar": {
+          "answer": 115,
+          "pops": 1496,
+          "peak": 1497,
+          "sec": 0.003
+        },
+        "prune_keep3_Ustar": {
+          "answer": 115,
+          "pops": 1496,
+          "peak": 96,
+          "min_pruned_f": 116,
+          "pruned": 317,
+          "sec": 0.0057
+        },
+        "prune_keep3_Uopen": {
+          "answer": 115,
+          "pops": 6983,
+          "peak": 553,
+          "min_pruned_f": null,
+          "pruned": 0,
+          "sec": 0.027
+        },
+        "iter_inc1": {
+          "answer": 115,
+          "pops": 8151,
+          "peak": 96,
+          "rounds": 16,
+          "final_U": 115,
+          "sec": 0.0338
+        },
+        "iter_dbl": {
+          "answer": 115,
+          "pops": 6984,
+          "peak": 553,
+          "rounds": 2,
+          "final_U": 200,
+          "sec": 0.0272
+        },
+        "iter_slack": {
+          "answer": 115,
+          "pops": 2170,
+          "peak": 101,
+          "rounds": 6,
+          "final_U": 116,
+          "sec": 0.0101
+        },
+        "iter_minf": {
+          "answer": 115,
+          "pops": 8151,
+          "peak": 96,
+          "rounds": 16,
+          "final_U": 115,
+          "sec": 0.0319
+        },
+        "astar_no_done": {
+          "answer": null,
+          "pops": 2000001,
+          "peak": 1585055,
+          "heap_pops": 2401437,
+          "sec": 10.1346
+        }
+      }
+    },
+    "蛇形走道": {
+      "answer": 4854,
+      "rows": {
+        "bfs_full": {
+          "answer": 4854,
+          "pops": 4952,
+          "peak": 4959,
+          "sec": 0.0083
+        },
+        "bfs_keep3": {
+          "answer": 4854,
+          "pops": 4952,
+          "peak": 10,
+          "sec": 0.0132
+        },
+        "astar": {
+          "answer": 4854,
+          "pops": 4950,
+          "peak": 9906,
+          "peak_no_double": 4957,
+          "heap_pops": 4950,
+          "sec": 0.0124
+        },
+        "prune_full_Ustar": {
+          "answer": 4854,
+          "pops": 4951,
+          "peak": 4953,
+          "sec": 0.0085
+        },
+        "prune_keep3_Ustar": {
+          "answer": 4854,
+          "pops": 4951,
+          "peak": 7,
+          "min_pruned_f": 4855,
+          "pruned": 6,
+          "sec": 0.014
+        },
+        "prune_keep3_Uopen": {
+          "answer": 4854,
+          "pops": 4952,
+          "peak": 10,
+          "min_pruned_f": null,
+          "pruned": 0,
+          "sec": 0.0154
+        },
+        "iter_inc1": {
+          "answer": null,
+          "pops": 2000001,
+          "peak": 7,
+          "rounds": 1965,
+          "final_U": 2064,
+          "sec": 5.7351
+        },
+        "iter_dbl": {
+          "answer": 4854,
+          "pops": 10858,
+          "peak": 10,
+          "rounds": 7,
+          "final_U": 6400,
+          "sec": 0.0314
+        },
+        "iter_slack": {
+          "answer": 4854,
+          "pops": 13426,
+          "peak": 10,
+          "rounds": 15,
+          "final_U": 8292,
+          "sec": 0.0369
+        },
+        "iter_minf": {
+          "answer": null,
+          "pops": 2000001,
+          "peak": 7,
+          "rounds": 1900,
+          "final_U": 2204,
+          "sec": 5.7083
+        },
+        "astar_no_done": {
+          "answer": null,
+          "pops": 2000001,
+          "peak": 5253,
+          "heap_pops": 2326525,
+          "sec": 5.8888
+        }
+      }
+    }
+  },
+  "unreachable_n100": {
+    "空方格（終點被牆圍住）": {
+      "answer": -1,
+      "reachable_cells": null,
+      "rows": {
+        "bfs_full": {
+          "answer": -1,
+          "pops": 9996,
+          "peak": 10194,
+          "sec": 0.0193
+        },
+        "bfs_keep3": {
+          "answer": -1,
+          "pops": 9996,
+          "peak": 783,
+          "sec": 0.045
+        },
+        "astar": {
+          "answer": -1,
+          "pops": 9996,
+          "peak": 19992,
+          "peak_no_double": 10006,
+          "heap_pops": 9996,
+          "sec": 0.0357
+        },
+        "prune_full_Ustar": null,
+        "prune_keep3_Ustar": null,
+        "prune_keep3_Uopen": {
+          "answer": -1,
+          "pops": 9996,
+          "peak": 783,
+          "min_pruned_f": null,
+          "pruned": 0,
+          "sec": 0.0457
+        },
+        "iter_inc1": {
+          "answer": -1,
+          "pops": 666302,
+          "peak": 783,
+          "rounds": 100,
+          "final_U": 199,
+          "sec": 2.9507
+        },
+        "iter_dbl": {
+          "answer": -1,
+          "pops": 10094,
+          "peak": 783,
+          "rounds": 2,
+          "final_U": 200,
+          "sec": 0.0444
+        },
+        "iter_slack": {
+          "answer": -1,
+          "pops": 30578,
+          "peak": 783,
+          "rounds": 9,
+          "final_U": 228,
+          "sec": 0.1346
+        },
+        "iter_minf": {
+          "answer": -1,
+          "pops": 666302,
+          "peak": 783,
+          "rounds": 100,
+          "final_U": 199,
+          "sec": 2.9719
+        },
+        "astar_no_done": {
+          "answer": null,
+          "pops": 2000001,
+          "peak": 1992714,
+          "heap_pops": 2008449,
+          "sec": 9.8155
+        }
+      }
+    },
+    "隨機 30% 是牆（終點被牆圍住）": {
+      "answer": -1,
+      "reachable_cells": null,
+      "rows": {
+        "bfs_full": {
+          "answer": -1,
+          "pops": 6981,
+          "peak": 6989,
+          "sec": 0.0148
+        },
+        "bfs_keep3": {
+          "answer": -1,
+          "pops": 6981,
+          "peak": 553,
+          "sec": 0.0284
+        },
+        "astar": {
+          "answer": -1,
+          "pops": 6981,
+          "peak": 13963,
+          "peak_no_double": 6992,
+          "heap_pops": 8632,
+          "sec": 0.0388
+        },
+        "prune_full_Ustar": null,
+        "prune_keep3_Ustar": null,
+        "prune_keep3_Uopen": {
+          "answer": -1,
+          "pops": 6981,
+          "peak": 553,
+          "min_pruned_f": null,
+          "pruned": 0,
+          "sec": 0.0269
+        },
+        "iter_inc1": {
+          "answer": -1,
+          "pops": 452057,
+          "peak": 553,
+          "rounds": 100,
+          "final_U": 199,
+          "sec": 1.756
+        },
+        "iter_dbl": {
+          "answer": -1,
+          "pops": 6982,
+          "peak": 553,
+          "rounds": 2,
+          "final_U": 200,
+          "sec": 0.0261
+        },
+        "iter_slack": {
+          "answer": -1,
+          "pops": 18978,
+          "peak": 553,
+          "rounds": 9,
+          "final_U": 228,
+          "sec": 0.0734
+        },
+        "iter_minf": {
+          "answer": -1,
+          "pops": 452057,
+          "peak": 553,
+          "rounds": 100,
+          "final_U": 199,
+          "sec": 1.72
+        },
+        "astar_no_done": {
+          "answer": null,
+          "pops": 2000001,
+          "peak": 1585055,
+          "heap_pops": 2401437,
+          "sec": 10.3907
+        }
+      }
+    },
+    "蛇形走道（終點被牆圍住）": {
+      "answer": -1,
+      "reachable_cells": null,
+      "rows": {
+        "bfs_full": {
+          "answer": -1,
+          "pops": 4949,
+          "peak": 4951,
+          "sec": 0.0071
+        },
+        "bfs_keep3": {
+          "answer": -1,
+          "pops": 4949,
+          "peak": 7,
+          "sec": 0.0127
+        },
+        "astar": {
+          "answer": -1,
+          "pops": 4949,
+          "peak": 9898,
+          "peak_no_double": 4951,
+          "heap_pops": 4949,
+          "sec": 0.0125
+        },
+        "prune_full_Ustar": null,
+        "prune_keep3_Ustar": null,
+        "prune_keep3_Uopen": {
+          "answer": -1,
+          "pops": 4949,
+          "peak": 7,
+          "min_pruned_f": null,
+          "pruned": 0,
+          "sec": 0.0141
+        },
+        "iter_inc1": {
+          "answer": null,
+          "pops": 2000001,
+          "peak": 7,
+          "rounds": 1965,
+          "final_U": 2064,
+          "sec": 5.6418
+        },
+        "iter_dbl": {
+          "answer": -1,
+          "pops": 10855,
+          "peak": 7,
+          "rounds": 7,
+          "final_U": 6400,
+          "sec": 0.0301
+        },
+        "iter_slack": {
+          "answer": -1,
+          "pops": 13423,
+          "peak": 7,
+          "rounds": 15,
+          "final_U": 8292,
+          "sec": 0.0384
+        },
+        "iter_minf": {
+          "answer": null,
+          "pops": 2000001,
+          "peak": 7,
+          "rounds": 1900,
+          "final_U": 2204,
+          "sec": 5.7211
+        },
+        "astar_no_done": {
+          "answer": null,
+          "pops": 2000001,
+          "peak": 5253,
+          "heap_pops": 2326525,
+          "sec": 5.7761
+        }
+      }
+    }
+  },
+  "random_avg": {
+    "20": {
+      "seeds_used": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "seeds_skipped_unreachable": [
+        11,
+        25
+      ],
+      "avg_answer": 23.9,
+      "avg": {
+        "bfs_full": {
+          "blowups": 0,
+          "pops": 276.4,
+          "peak": 290.4
+        },
+        "bfs_keep3": {
+          "blowups": 0,
+          "pops": 276.4,
+          "peak": 98.0
+        },
+        "astar": {
+          "blowups": 0,
+          "pops": 57.0,
+          "peak": 203.4
+        },
+        "prune_full_Ustar": {
+          "blowups": 0,
+          "pops": 83.2,
+          "peak": 85.1
+        },
+        "prune_keep3_Ustar": {
+          "blowups": 0,
+          "pops": 83.2,
+          "peak": 24.0
+        },
+        "prune_keep3_Uopen": {
+          "blowups": 0,
+          "pops": 276.4,
+          "peak": 98.0
+        },
+        "iter_inc1": {
+          "blowups": 0,
+          "pops": 174.3,
+          "peak": 24.0,
+          "rounds": 4.9
+        },
+        "iter_dbl": {
+          "blowups": 0,
+          "pops": 278.8,
+          "peak": 98.0,
+          "rounds": 2.0
+        },
+        "iter_slack": {
+          "blowups": 0,
+          "pops": 161.1,
+          "peak": 29.9,
+          "rounds": 4.13
+        },
+        "iter_minf": {
+          "blowups": 0,
+          "pops": 174.3,
+          "peak": 24.0,
+          "rounds": 4.9
+        },
+        "astar_no_done": {
+          "blowups": 0,
+          "pops": 1181.4,
+          "peak": 1122.0
+        }
+      }
+    },
+    "50": {
+      "seeds_used": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "seeds_skipped_unreachable": [
+        7
+      ],
+      "avg_answer": 57.43,
+      "avg": {
+        "bfs_full": {
+          "blowups": 0,
+          "pops": 1752.8,
+          "peak": 1765.2
+        },
+        "bfs_keep3": {
+          "blowups": 0,
+          "pops": 1752.8,
+          "peak": 262.7
+        },
+        "astar": {
+          "blowups": 0,
+          "pops": 285.8,
+          "peak": 824.5
+        },
+        "prune_full_Ustar": {
+          "blowups": 0,
+          "pops": 364.3,
+          "peak": 366.1
+        },
+        "prune_keep3_Ustar": {
+          "blowups": 0,
+          "pops": 364.3,
+          "peak": 47.4
+        },
+        "prune_keep3_Uopen": {
+          "blowups": 0,
+          "pops": 1752.8,
+          "peak": 262.7
+        },
+        "iter_inc1": {
+          "blowups": 0,
+          "pops": 1182.5,
+          "peak": 47.4,
+          "rounds": 8.43
+        },
+        "iter_dbl": {
+          "blowups": 0,
+          "pops": 1755.6,
+          "peak": 262.7,
+          "rounds": 2.0
+        },
+        "iter_slack": {
+          "blowups": 0,
+          "pops": 795.2,
+          "peak": 62.0,
+          "rounds": 5.23
+        },
+        "iter_minf": {
+          "blowups": 0,
+          "pops": 1182.5,
+          "peak": 47.4,
+          "rounds": 8.43
+        },
+        "astar_no_done": {
+          "blowups": 2,
+          "pops": 149929.3,
+          "peak": 120418.2
+        }
+      }
+    },
+    "100": {
+      "seeds_used": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        36
+      ],
+      "seeds_skipped_unreachable": [
+        4,
+        7,
+        8,
+        13,
+        16,
+        35
+      ],
+      "avg_answer": 114.07,
+      "avg": {
+        "bfs_full": {
+          "blowups": 0,
+          "pops": 6989.3,
+          "peak": 6998.0
+        },
+        "bfs_keep3": {
+          "blowups": 0,
+          "pops": 6989.3,
+          "peak": 535.5
+        },
+        "astar": {
+          "blowups": 0,
+          "pops": 1177.9,
+          "peak": 2878.3
+        },
+        "prune_full_Ustar": {
+          "blowups": 0,
+          "pops": 1344.3,
+          "peak": 1346.1
+        },
+        "prune_keep3_Ustar": {
+          "blowups": 0,
+          "pops": 1344.3,
+          "peak": 87.4
+        },
+        "prune_keep3_Uopen": {
+          "blowups": 0,
+          "pops": 6989.3,
+          "peak": 535.5
+        },
+        "iter_inc1": {
+          "blowups": 0,
+          "pops": 7147.3,
+          "peak": 87.4,
+          "rounds": 15.07
+        },
+        "iter_dbl": {
+          "blowups": 0,
+          "pops": 6992.5,
+          "peak": 535.5,
+          "rounds": 2.0
+        },
+        "iter_slack": {
+          "blowups": 0,
+          "pops": 2521.1,
+          "peak": 104.9,
+          "rounds": 6.07
+        },
+        "iter_minf": {
+          "blowups": 0,
+          "pops": 7147.3,
+          "peak": 87.4,
+          "rounds": 15.07
+        },
+        "astar_no_done": {
+          "blowups": 30,
+          "pops": null,
+          "peak": null
+        }
+      }
+    }
+  }
+}

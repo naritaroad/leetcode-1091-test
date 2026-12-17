@@ -1,0 +1,86 @@
+{
+  "n": 100,
+  "cap": 2000000,
+  "grids": {
+    "空方格": {
+      "answer": 100,
+      "rows": {
+        "full": {
+          "answer": 100,
+          "pops": 9802,
+          "peak": 10201
+        },
+        "keep2": {
+          "answer": 100,
+          "pops": 166651,
+          "peak": 14950
+        },
+        "keep3": {
+          "answer": 100,
+          "pops": 9802,
+          "peak": 788
+        },
+        "none": {
+          "answer": null,
+          "pops": 2000001,
+          "peak": 12835957
+        }
+      }
+    },
+    "隨機 30% 是牆": {
+      "answer": 115,
+      "rows": {
+        "full": {
+          "answer": 115,
+          "pops": 6983,
+          "peak": 6989
+        },
+        "keep2": {
+          "answer": 115,
+          "pops": 165533,
+          "peak": 10480
+        },
+        "keep3": {
+          "answer": 115,
+          "pops": 6983,
+          "peak": 553
+        },
+        "none": {
+          "answer": null,
+          "pops": 2000001,
+          "peak": 12049820
+        }
+      }
+    },
+    "蛇形走道": {
+      "answer": 4854,
+      "rows": {
+        "full": {
+          "answer": 4854,
+          "pops": 4952,
+          "peak": 4959
+        },
+        "keep2": {
+          "answer": null,
+          "pops": 2000001,
+          "peak": 4285
+        },
+        "keep3": {
+          "answer": 4854,
+          "pops": 4952,
+          "peak": 10
+        },
+        "none": {
+          "answer": null,
+          "pops": 2000001,
+          "peak": 2482925
+        }
+      }
+    }
+  },
+  "keep2_growth": {
+    "20": 1331,
+    "50": 20826,
+    "100": 166651
+  }
+}

@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+# C++ 編譯產物
+*.exe
+*.obj
+*.pdb
+*.ilk
