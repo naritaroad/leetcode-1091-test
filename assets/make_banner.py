@@ -83,7 +83,7 @@ def main() -> None:
     sx, sy = GX + half, GY + half
     ex, ey = GX + (N - 1) * CELL + half, GY + (N - 1) * CELL + half
 
-    chips = [("BFS", "O(n²)"), ("A*", "Chebyshev"), ("55", "tests"), ("5", "experiments"), ("MIT", "license")]
+    chips = [("BFS", "O(n²)"), ("A*", "Chebyshev"), ("55", "tests"), ("7", "experiments"), ("MIT", "license")]
     chip_svg, cx = [], 72
     for strong, weak in chips:
         w = 22 + 9.6 * len(strong) + 8.2 * len(weak) + 8

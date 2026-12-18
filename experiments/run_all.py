@@ -1,4 +1,4 @@
-"""一次跑完 5 個實驗。
+"""一次跑完 7 個實驗。
 
   python -X utf8 experiments/run_all.py            重跑全部實驗，覆寫 data/ 裡的 JSON
   python -X utf8 experiments/run_all.py --check    重跑到暫存資料夾，和 data/ 逐欄比對，不覆寫
@@ -25,6 +25,8 @@ EXPERIMENTS = [
     ("bfs_vs_astar.py", "bfs_vs_astar.json"),
     ("forget_marks.py", "forget_marks.json"),
     ("heuristic_keep3.py", "heuristic_keep3.json"),
+    ("single_obstacle.py", "single_obstacle.json"),
+    ("big_demo.py", "big_demo.json"),
 ]
 IGNORED_KEYS = {"sec"}
 

@@ -9,6 +9,8 @@
 | `bfs_vs_astar.json` | `experiments/bfs_vs_astar.py` |
 | `forget_marks.json` | `experiments/forget_marks.py` |
 | `heuristic_keep3.json` | `experiments/heuristic_keep3.py` |
+| `single_obstacle.json` | `experiments/single_obstacle.py` |
+| `big_demo.json` | `experiments/big_demo.py` |
 | `test_results.txt` | 報告當時的 `pytest -v -s tests/test_solution.py` 輸出（純文字） |
 
 ## complexity_counts.json
@@ -135,6 +137,41 @@
 `rows` 裡某個做法是 `null`，表示那個做法在這張方格上沒有意義（走不到時「U = 答案」無從設定）。
 
 `random_avg` 的 `avg` 只平均沒爆掉的方格，`blowups` 是爆掉的張數；全部爆掉時 `pops`、`peak` 是 `null`。
+
+## single_obstacle.json
+
+```text
+{
+  "16" | "100": {
+    "answer": 最短長度,
+    "open_cells": 可走的格數,
+    "block": [第一列, 最後一列],        障礙的範圍（欄的範圍相同）
+    "rows": { "bfs_full" | "astar" | "bfs_keep3" | "iter_slack": { "pops", "peak", "rounds" } }
+  }
+}
+```
+
+做法代號和 `heuristic_keep3.json` 相同；`rounds` 只有 `iter_slack` 有值，其餘是 `null`。
+
+## big_demo.json
+
+```text
+{ "random": 結果, "maze": 結果 }
+```
+
+| 欄位 | 說明 |
+|---|---|
+| `n` | 方格邊長（50） |
+| `answer` | 最短長度 |
+| `rounds`、`U` | 跑了幾輪、每一輪的上界 |
+| `pops` | 各輪取出次數加總 |
+| `final_pops` | 最後一輪（找到答案那輪）的取出次數 |
+| `stored` | 各輪各層結束時「上一層＋目前層＋下一層」格數的最大值 |
+| `open_cells` | 可走的格數 |
+| `bfs_pops` | BFS 完整標記的取出次數，對照用 |
+| `seed` | 只有 `random`：用到的亂數種子 |
+
+報告資料夾裡的同名檔案另有 `frames`、`stride`、`kb`，是動畫的畫面數、抽樣間隔、GIF 大小；這裡不畫動畫，所以沒有。
 
 ## test_results.txt
 

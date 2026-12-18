@@ -1,0 +1,62 @@
+{
+ "16": {
+  "answer": 22,
+  "open_cells": 220,
+  "block": [
+   5,
+   10
+  ],
+  "rows": {
+   "bfs_full": {
+    "pops": 220,
+    "peak": 224,
+    "rounds": null
+   },
+   "astar": {
+    "pops": 67,
+    "peak": 214,
+    "rounds": null
+   },
+   "bfs_keep3": {
+    "pops": 220,
+    "peak": 96,
+    "rounds": null
+   },
+   "iter_slack": {
+    "pops": 254,
+    "peak": 50,
+    "rounds": 5
+   }
+  }
+ },
+ "100": {
+  "answer": 137,
+  "open_cells": 8631,
+  "block": [
+   31,
+   67
+  ],
+  "rows": {
+   "bfs_full": {
+    "pops": 8631,
+    "peak": 8635,
+    "rounds": null
+   },
+   "astar": {
+    "pops": 2333,
+    "peak": 5232,
+    "rounds": null
+   },
+   "bfs_keep3": {
+    "pops": 8631,
+    "peak": 736,
+    "rounds": null
+   },
+   "iter_slack": {
+    "pops": 11494,
+    "peak": 464,
+    "rounds": 8
+   }
+  }
+ }
+}

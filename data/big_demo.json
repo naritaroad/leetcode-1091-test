@@ -1,0 +1,42 @@
+{
+ "random": {
+  "n": 50,
+  "answer": 57,
+  "rounds": 5,
+  "U": [
+   50,
+   51,
+   52,
+   54,
+   58
+  ],
+  "pops": 700,
+  "final_pops": 491,
+  "stored": 42,
+  "open_cells": 1780,
+  "bfs_pops": 1779,
+  "seed": 50
+ },
+ "maze": {
+  "n": 50,
+  "answer": 277,
+  "rounds": 10,
+  "U": [
+   50,
+   51,
+   52,
+   54,
+   58,
+   66,
+   82,
+   114,
+   178,
+   306
+  ],
+  "pops": 1303,
+  "final_pops": 791,
+  "stored": 25,
+  "open_cells": 1250,
+  "bfs_pops": 785
+ }
+}
